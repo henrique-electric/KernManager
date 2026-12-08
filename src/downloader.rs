@@ -5,7 +5,7 @@ use reqwest::{Client, Response};
 use crate::KMArgs;
 
 
-async fn write_result(res: Response, _args: KMArgs) {
+async fn write_result(res: Response, _args: &KMArgs) {
     if res.status() == 404 {
         println!("Version {} not found on {}", _args.kernel_version, res.url());
         std::process::exit(1);
