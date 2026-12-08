@@ -39,7 +39,7 @@ pub async fn download(_args: KMArgs) {
         
         match res {
             Ok(resp) => write_result(resp, _args).await,
-            Err(e) => panic!("ERrrrorooror")
+            Err(_) => panic!("Error with request")
         };
     }
 }
