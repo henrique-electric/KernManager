@@ -4,6 +4,8 @@ use clap::Parser;
 use crate::downloader::download;
 
 pub mod downloader;
+pub mod build;
+
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
@@ -30,7 +32,13 @@ struct KMArgs {
 async fn main() {
     let _args = KMArgs::parse();
 
-    if _args.download {
-        download(_args).await;
+    if _args.download && _args.build == false {
+        download(&_args).await;
+        println!("Kernel {} just got installed :)", _args.kernel_version);
+        std::process::exit(0);
+    }
+
+    if _args.build && _args.download == false && _args.config.is_empty() == false {
+        
     }
 }
