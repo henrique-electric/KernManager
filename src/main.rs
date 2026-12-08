@@ -1,26 +1,9 @@
 use std::env::args;
 
-pub mod downloader;
-
 use clap::Parser;
-
 use crate::downloader::download;
 
-struct Version {
-    major: i8,
-    minor: i8,
-    
-}
-
-
-struct CliIO {
-    stdin: std::io::Stdin,
-}
-
-#[derive(Debug)]
-struct KernelInfo {
-   release_version: String,
-}
+pub mod downloader;
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
@@ -35,8 +18,12 @@ struct KMArgs {
     download: bool,
     
     /// The kernel version to perform the operation
-    #[arg(short, default_value_t = String::from("0.0.0"))]
+    #[arg(short, default_value_t = String::new())]
     kernel_version: String,
+    
+    /// The config file to use when invoing the build option
+    #[arg(short, long, default_value_t = String::new())]
+    config: String
 }
 
 #[tokio::main]
