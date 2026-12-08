@@ -21,7 +21,7 @@ async fn write_result(res: Response, _args: KMArgs) {
     res_file.write(data.iter().as_slice());
 
 }
-pub async fn download(_args: KMArgs) {
+pub async fn download(_args: &KMArgs) {
     let major_version = _args.kernel_version.chars().nth(0);
     
     if major_version.is_some() {
