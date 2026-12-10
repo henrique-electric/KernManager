@@ -31,9 +31,13 @@ struct KMArgs {
     config: String,
    
     /// Create a new config for a given kernel version
-    #[arg(short = 'm', long = "make config", default_value_t = false)]
+    #[arg(short = 'm', long = "make-config", default_value_t = false)]
     make_config: bool,
     
+    /// Remove the downloaded kernel tar zip and source tree after create config
+    #[arg(short = 'd', long = "clean-work", default_value_t = false)]
+    clean_work: bool,
+
     /// How many jobs to use when building
     #[arg(short= 'j', long, default_value_t = 1)]
     jobs: i8

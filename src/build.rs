@@ -1,4 +1,4 @@
-use crate::KMArgs;
+use crate::{KMArgs, commands::unzip};
 use std::{os::linux, process::Command};
 
 pub fn set_files_and_build(_args: &KMArgs) {
@@ -16,11 +16,8 @@ pub fn set_files_and_build(_args: &KMArgs) {
    build_path.push_str("/build");
     
    if std::fs::exists(linux_dir.as_str()).unwrap() == false{
-
-    // Unzip the tarball, considering that it is on the current directory
-        Command::new("tar")
-                .arg("-xf")
-                .arg(linux_tarball.as_str()).status();
+       // Unzip the tarball, considering that it is on the current directory
+        unzip(_args);
    }
 
     Command::new("mkdir")
